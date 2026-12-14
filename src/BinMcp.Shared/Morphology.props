@@ -1,0 +1,34 @@
+<Project>
+  <PropertyGroup>
+    <BundledRuntime>$(MSBuildThisFileDirectory)../../bin-mcp</BundledRuntime>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
+    <Compile Include="$(MSBuildThisFileDirectory)MorphologyTools.cs;$(MSBuildThisFileDirectory)MorphologyWorker.cs"
+             Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="$(BundledRuntime)/python/**/*"
+             Link="runtime/python/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(BundledRuntime)/libs/islenska/**/*"
+             Exclude="$(BundledRuntime)/libs/islenska/**/__pycache__/**"
+             Link="runtime/libs/islenska/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(BundledRuntime)/libs/islenska.libs/**/*"
+             Link="runtime/libs/islenska.libs/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(BundledRuntime)/libs/islenska-1.3.2.dist-info/**/*"
+             Link="runtime/libs/islenska-1.3.2.dist-info/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(BundledRuntime)/libs/icelandic_mcp/__init__.py;$(BundledRuntime)/libs/icelandic_mcp/morphology.py;$(BundledRuntime)/libs/icelandic_mcp/worker.py"
+             Link="runtime/libs/icelandic_mcp/%(Filename)%(Extension)" />
+    <Content Include="$(BundledRuntime)/libs/typing_extensions.py;$(BundledRuntime)/libs/_cffi_backend*.pyd"
+             Link="runtime/libs/%(Filename)%(Extension)" />
+    <Content Include="$(BundledRuntime)/libs/cffi-2.1.1.dist-info/licenses/LICENSE"
+             Link="runtime/licenses/cffi.txt" />
+    <Content Include="$(BundledRuntime)/libs/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+             Link="runtime/licenses/typing_extensions.txt" />
+    <Content Include="$(BundledRuntime)/libs/icelandic_morphology_mcp-0.1.0.dist-info/licenses/**/*"
+             Link="runtime/licenses/icelandic_morphology_mcp/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Update="$(BundledRuntime)/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

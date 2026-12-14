@@ -1,0 +1,17 @@
+/src/*/bin/
+/src/*/obj/
+__pycache__/
+
+# Bundled Python runtime and BÍN data: rebuilt by scripts/setup-runtime.ps1.
+# Only the worker package and its license are tracked.
+/bin-mcp/*
+!/bin-mcp/libs/
+/bin-mcp/libs/*
+!/bin-mcp/libs/icelandic_mcp/
+/bin-mcp/libs/icelandic_mcp/*
+!/bin-mcp/libs/icelandic_mcp/__init__.py
+!/bin-mcp/libs/icelandic_mcp/morphology.py
+!/bin-mcp/libs/icelandic_mcp/worker.py
+!/bin-mcp/libs/icelandic_morphology_mcp-0.1.0.dist-info/
+/bin-mcp/libs/icelandic_morphology_mcp-0.1.0.dist-info/*
+!/bin-mcp/libs/icelandic_morphology_mcp-0.1.0.dist-info/licenses/
