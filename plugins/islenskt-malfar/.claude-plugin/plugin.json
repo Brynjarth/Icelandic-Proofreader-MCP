@@ -1,0 +1,13 @@
+{
+  "name": "islenskt-malfar",
+  "displayName": "Íslenskt málfar",
+  "version": "1.0.0",
+  "description": "Careful Icelandic writing and proofreading, with inflections checked in BÍN (the Database of Modern Icelandic Inflection).",
+  "author": {
+    "name": "Brynjarth",
+    "url": "https://github.com/Brynjarth"
+  },
+  "homepage": "https://github.com/Brynjarth/Icelandic-Proofreader-MCP",
+  "repository": "https://github.com/Brynjarth/Icelandic-Proofreader-MCP",
+  "keywords": ["icelandic", "íslenska", "proofreading", "grammar", "BÍN"]
+}

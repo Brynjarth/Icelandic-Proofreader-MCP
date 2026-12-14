@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "icelandic-morphology": {
+      "type": "http",
+      "url": "https://mcp.kaldbak.is/mcp"
+    }
+  }
+}
