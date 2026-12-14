@@ -56,11 +56,14 @@ hvert einasta svar á íslensku, ekki bara um formleg skjöl.
 
 ## BÍN-uppfletting – beygingar sannreyndar í gagnagrunni
 
-Ef MCP-þjónninn **icelandic-morphology** er tengdur (verkfærin `lookup_word`,
-`get_lemma` og `get_variant` – hlaðast með ToolSearch ef þau eru ekki þegar
-tiltæk) skaltu nota hann sem fyrsta úrræði í öllum beygingarvafamálum. Hann
-flettir beint upp í BÍN, beygingarlýsingu íslensks nútímamáls, og svar þaðan
-gengur framar eigin minni:
+Ef MCP-þjónninn **icelandic-morphology** er tengdur skaltu nota hann sem fyrsta
+úrræði í öllum beygingarvafamálum. Hann keyrir á vefþjóni á
+`https://mcp.kaldbak.is/mcp`, er tengdur í Claude sem sérsniðin tenging
+(e. custom connector) og er alltaf tiltækur, óháð því hvort Claude-appið er
+opið. Verkfærin eru þrjú, `lookup_word`, `get_lemma` og `get_variant`, og
+hlaðast með ToolSearch ef þau eru ekki þegar tiltæk. Þjónninn flettir beint
+upp í BÍN, beygingarlýsingu íslensks nútímamáls, og svar þaðan gengur framar
+eigin minni:
 
 - **Vafi um beygingarmynd** („er þetta rekstrar eða reksturs?"): `lookup_word`
   á orðmyndina eða `get_variant` á uppflettimyndina með falli og tölu.
@@ -74,7 +77,7 @@ gengur framar eigin minni:
   líka í BÍN: sé orðið í BÍN stendur það (t.d. „styrkleikum“, „sjóðstreymi“).
 
 Notaðu uppflettinguna hnitmiðað – vafaorðin, ekki hvert orð í textanum. Ef
-þjónninn er ekki tengdur gilda varaleiðirnar: reglurnar í
+tengingin er ekki virk í lotunni gilda varaleiðirnar: reglurnar í
 references/stafsetning.md, orðið sett í annað samhengi, og bin.arnastofnun.is
 sem notandinn getur flett upp í sjálfur.
 
@@ -101,19 +104,10 @@ Miðeindar (sjá kaflann um djúpa málrýni).
 
 ### Hvernig
 
-Tvær leiðir eru að vélinni og þær skila sömu ábendingum:
-
-1. **MCP-þjónninn icelandic-morphology** (málrýni frá útgáfu 0.2.0,
-   læsileikamat frá 0.3.0): verkfærin
-   `check_text` (málrýni á texta) og `inflect_noun_phrase` (nafnliður í
-   öllum föllum). Notaðu þau þegar þau eru tiltæk, þau hlaðast með ToolSearch
-   eins og BÍN-verkfærin. Sendu hreinan texta, án Markdown-merkja, nokkrar
-   síður í senn. Þjónninn keyrir á tölvu notandans og er aðeins tiltækur
-   þegar Claude-appið er opið þar. Vanti verkfærin tvö er eldri útgáfa
-   þjónsins á þeirri tölvu, notaðu þá skriftuna.
-2. **Skriftan `scripts/malryni.py`**: þegar þjónninn er ekki tengdur, eða
-   þegar afurðin er skrá (.docx, .pptx) í vinnusvæðinu. Hún þarf skel (bash)
-   og Python:
+Málrýnin keyrir með skriftunni `scripts/malryni.py`. MCP-þjónninn
+icelandic-morphology flettir aðeins upp í BÍN, hann hefur hvorki málrýni,
+læsileikamat né nafnliðabeygingu. Skriftan tekur við skrám (.txt, .md, .docx,
+.pptx) og texta af staðalinntaki og þarf skel (bash) og Python:
 
 ```bash
 pip install reynir-correct        # einu sinni í lotu, tekur nokkrar sekúndur
@@ -133,7 +127,7 @@ frá vélinni: hún skilur stundum orð eftir óbeygt („full innlenda
 fjárfestingu“ í stað „fulla innlenda fjárfestingu“). Sannreyndu vafamyndir í
 BÍN.
 
-Ef hvorki þjónninn né skel er tiltæk, eða uppsetningin bregst: slepptu vélinni, beittu
+Ef skel er ekki tiltæk eða uppsetningin bregst: slepptu vélinni, beittu
 reglum skillsins og BÍN-uppflettingunni og segðu notandanum í einni setningu
 að vélræn málrýni hafi ekki verið keyrð.
 
@@ -184,7 +178,7 @@ sleppur stundum í gegn, það missti af „bjóðar“ og tvíteknu orði og þ
 Mettu hverja ábendingu áður en þú breytir nokkru:
 
 - **Sérnöfn, fyrirtækjaheiti og fagheiti eru oft ranglega „leiðrétt“.** Vélin
-  leggur til dæmis til „Virgil Seafood“ í stað „Vigil Seafood“. Breyttu aldrei
+  leggur til dæmis til „Contour Corp“ í stað „Contoso Corp“. Breyttu aldrei
   sérnafni, vörumerki, erlendu heiti eða fagorði eftir tillögu vélarinnar.
 - **Kóðar sem enda á /w eru viðvaranir**, ekki staðfestar villur. Sannreyndu
   þær í BÍN eða með reglunum áður en þú breytir.
@@ -348,7 +342,7 @@ eða lesin yfir.
 
 ## Lokaathugun áður en íslenskri afurð er skilað
 
-Keyrðu fyrst vélræna málrýni Miðeindar (`check_text` eða `scripts/malryni.py`,
+Keyrðu fyrst vélræna málrýni Miðeindar (`scripts/malryni.py`,
 með `--djup` að auki á formleg skjöl)
 og síðan Skramba á textann, og farðu yfir ábendingarnar. Lagfærðu, byggðu
 afurðina aftur og keyrðu tólin aftur ef breytingarnar voru verulegar. Renndu
@@ -385,7 +379,6 @@ hvers vegna annað þeirra var það ekki.
   vélræna málrýni hér að ofan.
 - **Skrambi** (skrambi.arnastofnun.is/checkDocument) – stafsetningarrýni
   Árnastofnunar, sjá kaflann um Skramba hér að ofan.
-- **MCP-þjónninn icelandic-morphology** (sé hann tengdur) – bein uppfletting í
-  BÍN fyrir beygingarvafamál, sjá kaflann um BÍN-uppflettingu hér að ofan, og
-  frá útgáfu 0.2.0 einnig málrýni (`check_text`) og nafnliðabeyging
-  (`inflect_noun_phrase`).
+- **MCP-þjónninn icelandic-morphology** (`https://mcp.kaldbak.is/mcp`, sé hann
+  tengdur) – bein uppfletting í BÍN fyrir beygingarvafamál með `lookup_word`,
+  `get_lemma` og `get_variant`, sjá kaflann um BÍN-uppflettingu hér að ofan.
