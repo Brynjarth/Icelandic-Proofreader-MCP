@@ -36,3 +36,5 @@ finally {
     Remove-Item $offline -ErrorAction SilentlyContinue
 }
 Write-Host "Deployed to $Target"
+# robocopy exit codes 1-7 mean success; don't pass them on to the caller
+exit 0
