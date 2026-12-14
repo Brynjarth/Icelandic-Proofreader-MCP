@@ -1,0 +1,47 @@
+# Packages skills/islenskt-malfar as islenskt-malfar.zip and publishes it on a
+# new release, so the README can link to
+# releases/latest/download/islenskt-malfar.zip for people who don't use git.
+name: Package skill
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - '.github/workflows/package-skill.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # The repository uses SHA-256 object IDs, so fetch the commit as a
+      # tarball through the API instead of cloning it with actions/checkout
+      - name: Download the commit
+        run: |
+          mkdir src
+          gh api "repos/$GH_REPO/tarball/$GITHUB_SHA" > src.tar.gz
+          tar -xzf src.tar.gz -C src --strip-components=1
+
+      - name: Build islenskt-malfar.zip
+        # Claude expects the skill folder at the root of the ZIP
+        run: |
+          cd src/skills
+          zip -r -X "$GITHUB_WORKSPACE/islenskt-malfar.zip" islenskt-malfar -x '*/__pycache__/*'
+          unzip -l "$GITHUB_WORKSPACE/islenskt-malfar.zip"
+
+      - name: Publish the release
+        run: |
+          stamp=$(date -u +%Y-%m-%d)
+          tag="skill-$(date -u +%Y%m%d-%H%M%S)"
+          gh release create "$tag" islenskt-malfar.zip \
+            --target "$GITHUB_SHA" \
+            --title "islenskt-malfar skill, $stamp" \
+            --notes "Upload islenskt-malfar.zip in Claude under Customize → Skills. See the README for step-by-step instructions." \
+            --latest
