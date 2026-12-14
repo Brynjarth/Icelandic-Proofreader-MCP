@@ -1,14 +1,14 @@
-# Packages skills/islenskt-malfar as islenskt-malfar.zip and publishes it on a
+# Packages plugins/islenskt-malfar as islenskt-malfar.zip and publishes it on a
 # new release, so the README can link to
 # releases/latest/download/islenskt-malfar.zip for people who don't use git.
-name: Package skill
+name: Package plugin
 
 on:
   push:
     branches: [main]
     paths:
-      - 'skills/**'
-      - '.github/workflows/package-skill.yml'
+      - 'plugins/**'
+      - '.github/workflows/package-plugin.yml'
   workflow_dispatch:
 
 permissions:
@@ -30,18 +30,19 @@ jobs:
           tar -xzf src.tar.gz -C src --strip-components=1
 
       - name: Build islenskt-malfar.zip
-        # Claude expects the skill folder at the root of the ZIP
+        # Claude accepts the plugin folder as the single top-level entry,
+        # with .claude-plugin/plugin.json inside it
         run: |
-          cd src/skills
+          cd src/plugins
           zip -r -X "$GITHUB_WORKSPACE/islenskt-malfar.zip" islenskt-malfar -x '*/__pycache__/*'
           unzip -l "$GITHUB_WORKSPACE/islenskt-malfar.zip"
 
       - name: Publish the release
         run: |
           stamp=$(date -u +%Y-%m-%d)
-          tag="skill-$(date -u +%Y%m%d-%H%M%S)"
+          tag="plugin-$(date -u +%Y%m%d-%H%M%S)"
           gh release create "$tag" islenskt-malfar.zip \
             --target "$GITHUB_SHA" \
-            --title "islenskt-malfar skill, $stamp" \
-            --notes "Upload islenskt-malfar.zip in Claude under Customize → Skills. See the README for step-by-step instructions." \
+            --title "Íslenskt málfar plugin, $stamp" \
+            --notes "Upload islenskt-malfar.zip in Claude with Plugins → Add → Upload plugin. See the README for step-by-step instructions." \
             --latest

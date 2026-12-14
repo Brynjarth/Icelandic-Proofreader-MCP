@@ -1,11 +1,9 @@
 # Icelandic Proofreader for Claude
 
-Helps Claude write and proofread careful Icelandic. It has two parts, and you can set up both in Claude's settings without any coding:
+Helps Claude write and proofread careful Icelandic. It comes as one Claude plugin, **Íslenskt málfar**, that you add in Claude's settings without any coding. The plugin has two parts:
 
 - **The islenskt-malfar skill** teaches Claude Icelandic spelling, inflection, punctuation and style rules, and how to proofread a text and explain each correction.
 - **The BÍN connector** lets Claude look words up in BÍN, the Database of Modern Icelandic Inflection, so it checks inflections against the database instead of guessing.
-
-The skill works on its own, but it is more reliable with the connector turned on.
 
 ## Use it in Claude (no coding needed)
 
@@ -18,46 +16,36 @@ Skills need it. In Claude, open **Settings → Capabilities** and turn on **Code
 - **Team:** this is already on.
 - **Enterprise:** an owner must first go to **Organization settings → Plugins & skills**, open the **Policy** tab and turn on both **Code execution and file creation** and **Skills**.
 
-### 2. Add the skill
+### 2. Add the plugin
 
 1. Download **[islenskt-malfar.zip](https://github.com/Brynjarth/Icelandic-Proofreader-MCP/releases/latest/download/islenskt-malfar.zip)**. Do not unzip it: Claude needs the ZIP file as it is.
-2. In Claude, open **Customize → Skills**, click **+**, then **+ Create skill**, then **Upload a skill**.
-   If your sidebar shows **Plugins** instead of **Customize**, click **Plugins**, then **Add**, then **Upload plugin**.
-3. Choose the `islenskt-malfar.zip` file you downloaded.
-4. Check that the switch next to **islenskt-malfar** in **Customize → Skills** is on.
+2. In Claude, click **Plugins** in the sidebar, or go to [claude.ai/plugins](https://claude.ai/plugins). If your sidebar shows **Customize** instead, open **Customize** and then the **Plugins** tab.
+3. Click **Add**, then **Upload plugin**, and choose the `islenskt-malfar.zip` file you downloaded.
 
 ### 3. Connect to BÍN
 
-1. In Claude, open **Customize → Connectors**.
-2. Click **+ Add**, then **Add custom connector**.
-3. Enter this address exactly, then click **Continue**:
+Open the **Íslenskt málfar** plugin's page in **Plugins**. Under **Connectors** it lists **icelandic-morphology**. If it isn't connected yet, click to add or connect it. It needs no sign-in or password.
 
-   ```
-   https://mcp.kaldbak.is/mcp
-   ```
-
-4. Give it a name you will recognise, such as **BÍN**. Under **Sign-in method**, choose **No sign-in**. Click **Add**.
-
-- **Free:** you can have one custom connector.
-- **Team and Enterprise:** an owner adds the connector once for everyone under **Organization settings → Connectors** (**Add → Custom → Web**, then the same address). Each member then opens **Customize → Connectors**, finds it and clicks **Connect**.
+- **Team and Enterprise:** an owner adds the plugin's connector for the organization.
+- **Free:** the connector counts as your one custom connector.
 
 ### 4. Try it
 
-Start a new chat. Click **+** at the bottom left, open **Connectors** and check that **BÍN** is switched on. Then write to Claude in Icelandic, for example:
+Start a new chat. Click **+** at the bottom left, open **Connectors** and check that **icelandic-morphology** is switched on. Then write to Claude in Icelandic, for example:
 
 > Lestu yfir þennan texta og útskýrðu leiðréttingarnar: Mér langar að kynna markaðs áætlunina fyrir stjórninni í Júní.
 
 Claude should return a table of corrections with the rule behind each one, and look up words in BÍN when it is unsure of an inflection.
 
-### Updating the skill
+### Updating the plugin
 
-When a new version is released, download the ZIP again from the link above. In **Customize → Skills**, click **islenskt-malfar**, turn off its switch, click **…** and choose **Delete**. Then upload the new file as in step 2.
+When a new version is released, download the ZIP again from the link above. Remove the old **Íslenskt málfar** plugin in **Plugins**, then upload the new file as in step 2.
 
 ### Help from Claude
 
+- [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 - [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
 - [Custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
-
 ## What the connector does
 
 The connector is an MCP server with three read-only tools. It is backed by Miðeind's `islenska` (BinPackage) and the BÍN dictionary from the Árni Magnússon Institute for Icelandic Studies.
@@ -70,7 +58,7 @@ The connector is an MCP server with three read-only tools. It is backed by Miðe
 
 ## For developers
 
-The rest of this page covers building and hosting the server yourself. The .NET 10 host runs lookups locally with a bundled Windows x64 Python runtime, and the published build includes the dictionary, Python and .NET. The skill's source is in [`skills/islenskt-malfar`](skills/islenskt-malfar). A GitHub Actions workflow publishes it as `islenskt-malfar.zip` on a new release whenever it changes on `main`.
+The rest of this page covers building and hosting the server yourself. The .NET 10 host runs lookups locally with a bundled Windows x64 Python runtime, and the published build includes the dictionary, Python and .NET. The plugin's source is in [`plugins/islenskt-malfar`](plugins/islenskt-malfar): its manifest in `.claude-plugin/plugin.json`, the connector in `.mcp.json` and the skill in `skills/islenskt-malfar`. Check it with `claude plugin validate plugins/islenskt-malfar`. A GitHub Actions workflow publishes it as `islenskt-malfar.zip` on a new release whenever it changes on `main`.
 
 ### Set up the runtime
 
